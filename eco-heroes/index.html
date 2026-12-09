@@ -347,7 +347,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 @media (max-width:900px){.zones{grid-template-columns:1fr 1fr}.lftitle{font-size:22px}.zl b{font-size:16px}.turtle{width:76px}}
 /* poster-based lifeline */
 .lftitle2{flex:1;font-family:'Kanit';font-size:16px}
-.cin{flex:1;min-width:260px;font-family:'Nunito'!important;font-weight:700;font-size:21px!important;border:3px solid #9fd2ff!important;border-radius:12px!important;color:#123}
+.cin{flex:1;min-width:260px;width:100%;resize:none;overflow:hidden;line-height:1.35;padding:10px 14px;box-sizing:border-box;font-family:'Nunito'!important;font-weight:700;font-size:21px!important;border:3px solid #9fd2ff!important;border-radius:12px!important;color:#123}
 .lfin textarea{min-height:52px!important;font-size:22px!important}
 .pstage{position:relative;width:min(100%,calc((min(94vh,760px) - 225px)*1.471));min-width:300px;margin:10px auto 0;aspect-ratio:1774/1206;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);user-select:none}
 .pimg{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
@@ -539,19 +539,10 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
       <section class="tool" id="t-check">
         <div class="lf">
           <div class="lfhead">
-            <div class="lftitle2">🐢 Commander Check — พิมพ์ประโยคของกลุ่ม แล้วกดตรวจ หรือลากเต่าบนโปสเตอร์เพื่อล็อกระดับ</div>
-            <button class="lfbtn" id="lfPoster">🖼️ โปสเตอร์</button>
+            <div class="lftitle2">🐢 Commander Check — พิมพ์ประโยคของกลุ่ม ระบบอ่านและตรวจให้ทันที (ลากเต่าบนโปสเตอร์เพื่อปรับระดับได้)</div>
           </div>
           <div class="lfin">
-            <div class="lfrow"><input id="cIn" class="cin" autocomplete="off" placeholder="พิมพ์ประโยคของกลุ่ม เช่น If we plant more trees, the air will be cleaner.">
-              <button class="lfgo" id="cGo">🔎 ตรวจประโยค</button>
-              <span class="lfs">ตัวอย่าง:</span>
-              <button class="lfex" data-ex="If I were a Green Hero, I would stop plastic waste.">🛡️</button>
-              <button class="lfex" data-ex="If she save water, she will helps the Earth.">⚠️</button>
-              <button class="lfex" data-ex="If we will plant more trees, the air will be cleaner.">🚨</button>
-              <button class="lfex" data-ex="If we recycle more we will reduce pollution.">☠️</button>
-              <button class="lfex" id="cClr">ล้าง</button>
-            </div>
+            <div class="lfrow"><textarea id="cIn" class="cin" rows="2" autocomplete="off" spellcheck="false" placeholder="พิมพ์ประโยคของกลุ่ม เช่น If we plant more trees, the air will be cleaner."></textarea></div>
             <div class="evb">
               <span class="evt">📱 ให้นักเรียนตรวจเอง:</span>
               <button class="evsave" id="stuQr">📷 QR Lifeline นักเรียน</button>
@@ -1257,11 +1248,10 @@ function lfCheck(sample){const h=analyze($('#cIn').value);if(!h){$('#cIn').focus
   evCommit();lfHits=h;lfManual=new Set();const z=zoneOf(new Set(h.keys()));
   pending=sample?null:{sentence:$('#cIn').value.trim().slice(0,400),auto_zone:z,ctype:ctypeOf($('#cIn').value),saved:false};
   setZone(z,true);evStatus()}
-$('#cGo').onclick=()=>lfCheck();
-$('#cIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();lfCheck()}});
-$$('.lfex[data-ex]').forEach(b=>b.onclick=()=>{$('#cIn').value=b.dataset.ex;lfCheck(true)});
-$('#cClr').onclick=()=>{evCommit();pending=null;evStatus();$('#cIn').value='';lfHits=new Map();lfManual=new Set();lfZone=-1;const t=$('#turtle');t.className='turtle bob';t.style.left=PZ_CTR[0]+'%';
-  $('#lfLock').classList.remove('show');lfRenderZones()};
+const cGrow=()=>{const e=$('#cIn');e.style.height='auto';e.style.height=e.scrollHeight+6+'px'};
+let cT;$('#cIn').addEventListener('input',()=>{cGrow();clearTimeout(cT);cT=setTimeout(()=>{if($('#cIn').value.trim().length>8)lfCheck();else if(!$('#cIn').value.trim())cReset()},700)});
+$('#cIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();clearTimeout(cT);lfCheck()}});
+function cReset(){evCommit();pending=null;evStatus();lfHits=new Map();lfManual=new Set();lfZone=-1;const t=$('#turtle');t.className='turtle bob';t.style.left=PZ_CTR[0]+'%';$('#lfLock').classList.remove('show');lfRenderZones()}
 (()=>{const tr=$('#track'),t=$('#turtle');let dragging=false;
   const pct=e=>{const r=tr.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))};
   tr.addEventListener('pointerdown',e=>{dragging=true;t.classList.add('drag');t.classList.remove('bob','shake');t.style.left=pct(e)+'%';tr.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -1269,7 +1259,6 @@ $('#cClr').onclick=()=>{evCommit();pending=null;evStatus();$('#cIn').value='';lf
   const up=e=>{if(!dragging)return;dragging=false;const x=pct(e);const z=x<PZ_SEP[0]?0:x<PZ_SEP[1]?1:x<PZ_SEP[2]?2:3;setZone(z,true)};
   tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
 })();
-$('#lfPoster').onclick=()=>$('#posterOv').classList.add('show');
 $('#posterOv').onclick=()=>$('#posterOv').classList.remove('show');
 $('#turtle').classList.add('bob');$('#turtle').style.left=PZ_CTR[0]+'%';lfRenderZones();
 
