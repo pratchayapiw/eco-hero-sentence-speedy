@@ -6,6 +6,7 @@
 <title>Eco-Heroes: Save the World with Conditionals — Teaching Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;600;700&family=Nunito:wght@600;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg:#f3f1e8; --paper:#fffdf6; --ink:#20302a; --muted:#5d6b64; --line:#ddd7c4;
@@ -371,6 +372,41 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 
 @keyframes pinp{50%{box-shadow:0 0 0 1.2cqw rgba(255,225,74,.35)}}
 @keyframes pindrop{from{transform:translateY(-3cqw);opacity:0}to{transform:none;opacity:1}}
+.evb{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;background:rgba(0,0,0,.18);border-radius:12px;padding:7px 10px;font-family:'Kanit';font-size:14.5px}
+.evb select,.evb input{font-size:15px!important;padding:3px 6px!important;border-radius:8px!important;border:0!important;min-width:0}
+.evt{font-weight:600}
+.evsave{border:0;border-radius:10px;padding:5px 12px;background:#7ee36f;color:#123;font-family:'Kanit';font-size:15px}
+.evsave.pend{animation:glow 1.4s ease-in-out infinite;background:#ffd23f}
+.evskip,.evlink{border:0;border-radius:10px;padding:5px 10px;background:rgba(255,255,255,.18);color:#fff;font-family:'Kanit';font-size:14px}
+.evst{opacity:.9;font-size:13.5px;flex:1;min-width:160px}
+/* lifeline analytics */
+.la-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.la-f select{font-size:16px}
+.la-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.la-k div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.la-k b{display:block;font-family:'Nunito';font-size:28px;color:var(--green)}
+.la-k span{font-family:'Kanit';font-size:13.5px;color:var(--muted)}
+.la-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.la-box h3{font-family:'Kanit';font-weight:600;font-size:18px;margin:0 0 8px}
+.zbar{display:flex;height:30px;border-radius:10px;overflow:hidden;font-family:'Kanit';font-size:13px;color:#fff}
+.zbar i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0;white-space:nowrap;overflow:hidden}
+.zl2{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-family:'Kanit';font-size:13.5px}
+.cpr{display:grid;grid-template-columns:28px 1fr 160px 52px;gap:8px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px dashed #eee}
+.cpr .bb{height:12px;background:#eee;border-radius:6px;overflow:hidden}.cpr .bb i{display:block;height:100%}
+.cpr .nn{width:24px;height:24px;border-radius:50%;color:#fff;font-family:'Kanit';font-size:12px;display:flex;align-items:center;justify-content:center}
+.la3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.la3>div{border-radius:14px;padding:12px 14px;border:2px solid}
+.la3 h3{font-family:'Kanit';font-size:17px;margin:0 0 6px}
+.la3 ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.la-u{background:#fff0ee;border-color:#e9573f}.la-u h3{color:#c9271b}
+.la-s{background:#eefaf0;border-color:#4caf50}.la-s h3{color:#1f7a35}
+.la-w{background:#fff8e1;border-color:#f2b632}.la-w h3{color:#a86c00}
+.la-t{width:100%;border-collapse:collapse;font-size:14px}
+.la-t th,.la-t td{border-bottom:1px solid #eee;padding:5px 6px;text-align:left}
+.la-t th{font-family:'Kanit';font-weight:500;background:#f6f2e6}
+.zb{display:inline-block;border-radius:8px;padding:0 7px;color:#fff;font-family:'Kanit';font-size:12.5px}
+.la-nar{font-size:15.5px;line-height:1.7;background:#f6fbf4;border-left:5px solid var(--green);padding:10px 14px;border-radius:8px}
+@media (max-width:800px){.la3{grid-template-columns:1fr}.cpr{grid-template-columns:24px 1fr 90px 44px}}
 /* media */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mhead{color:#fff;font-family:'Kanit';font-size:18px;padding:8px 12px;border-radius:12px 12px 0 0}
@@ -400,7 +436,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand">🌍 Eco-Heroes <small>M.3 · First &amp; Second Conditionals · 50 นาที</small></div>
+    <div class="brand">🌍 Eco-Heroes <small>M.4 · First &amp; Second Conditionals · 50 นาที</small></div>
     <div class="phases" id="phases"></div>
     <div class="clock" title="เวลาคาบเรียน">
       <span>⏱</span><span class="t" id="lt">00:00</span>
@@ -515,6 +551,16 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
               <button class="lfex" data-ex="If we recycle more we will reduce pollution.">☠️</button>
               <button class="lfex" id="cClr">ล้าง</button>
             </div>
+            <div class="evb">
+              <span class="evt">📋 บันทึกหลักฐาน</span>
+              <label>ห้อง ม.4/<select id="evRoom"></select></label>
+              <label>ทีม <select id="evTeam"></select></label>
+              <label>เลขที่ <input id="evNo" type="number" min="1" max="60" placeholder="–" style="width:64px"></label>
+              <button class="evsave" id="evSave">💾 บันทึก</button>
+              <button class="evskip" id="evSkip" title="ไม่บันทึกประโยคนี้">✕ ไม่บันทึก</button>
+              <span class="evst" id="evSt">ตรวจแล้วระบบจะบันทึกให้เมื่อตรวจข้อถัดไป หรือกด 💾</span>
+              <button class="evlink" id="evGo">📈 ดูผลวิเคราะห์</button>
+            </div>
           </div>
           <div class="pstage" id="pstage">
             <img src="img/lifeline-poster.jpg" class="pimg" alt="THE ECO-CRISIS LIFELINE poster" draggable="false">
@@ -543,6 +589,22 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
           <svg viewBox="0 0 1000 562" id="treeSvg"></svg>
           <div class="zoom" id="zoom"><div id="zoomTxt"></div></div>
         </div>
+      </section>
+
+      <!-- Lifeline analytics -->
+      <section class="tool" id="t-lfa">
+        <h2 class="tt">📈 วิเคราะห์ผล Eco-Crisis Lifeline</h2>
+        <p class="sub">หลักฐานจากการตรวจประโยคทุกครั้ง · ดูได้ทั้งห้อง ทีม หรือรายคน · สรุปจุดที่ต้องแก้ไขเร่งด่วน จุดเด่น จุดด้อย และพัฒนาการ</p>
+        <div class="la-f">
+          <label>ห้อง <select id="laRoom"></select></label>
+          <label>ทีม <select id="laTeam"></select></label>
+          <label>เลขที่ <select id="laNo"></select></label>
+          <label>ช่วงเวลา <select id="laDate"><option value="all">ทั้งหมด</option><option value="today">วันนี้</option><option value="7">7 วันล่าสุด</option></select></label>
+          <button class="btn alt" id="laLoad">↻ โหลดข้อมูล</button>
+          <button class="btn alt" id="laCsv">⬇️ CSV</button>
+          <span id="laMsg" style="font-family:Kanit;color:var(--muted)"></span>
+        </div>
+        <div id="laOut"></div>
       </section>
 
       <!-- Media -->
@@ -702,7 +764,7 @@ const S = [
   goal:'ฝึกเขียนประโยคเป็นกลุ่ม + ตรวจแก้ (Commander checks)',
   say:['Your Commander will check your sentences!','Look at the clue for your zone. Fix the errors to bring the Turtle back to the SAFE ZONE!'],
   do:['แต่ละกลุ่มเขียนประโยค Type 1 + Type 2 เรื่องสิ่งแวดล้อม อย่างน้อย 2 ประโยค','ครูตรวจประโยคด้วย 🐢 Eco-Crisis Lifeline แล้วเลื่อนเต่าล็อกระดับ SAFE / WARNING / CRITICAL / CRISIS — นักเรียนดูคำใบ้และพิกัดการตรวจ 7 จุด แล้วแก้เอง (ครูไม่บอกคำตอบ)','กลุ่มที่เต่าเข้า SAFE ZONE ได้รับคะแนน','ถ้าเวลาพอ/คาบต่อเนื่อง: เล่น Eco Hero Sentence Race หรือบอร์ดเกม Eco Hero Planet Rescue (ดู 📦 สื่อการสอน)'],
-  tools:['check','media','score','timer']},
+  tools:['check','lfa','score','timer','media']},
  {img:'s23n',ph:'evaluate',min:6,title:'The Tree of Hope — 3-2-1 Exit Ticket',
   goal:'ประเมินรายบุคคลด้วย 3-2-1 Exit Ticket: 3 สิ่งที่เพิ่งรู้ · 2 สิ่งที่จำแม่น · 1 คำสัญญาช่วยโลก (ประโยค Conditional)',
   say:['Time for our 3-2-1 Exit Ticket!','On the pink note, write 3 things you learned today.','On the yellow note, write 2 things you remember well.','On the green note, write 1 promise to help the world — use a First or Second Conditional sentence.','Then stick your notes on the Tree of Hope!'],
@@ -845,6 +907,7 @@ const TOOLS = {
   timer:{label:'⏲️ จับเวลา'}, picker:{label:'🎯 สุ่มชื่อ'}, world:{label:'🌏 Real or Dream?'},
   detect:{label:'🚨 Grammar Detective'}, puzzle:{label:'🧩 Build the Rule'},
   check:{label:'🐢 Eco-Crisis Lifeline'}, tree:{label:'🌳 Tree of Hope'}, score:{label:'🏆 คะแนนกลุ่ม'},
+  lfa:{label:'📈 วิเคราะห์ Lifeline'},
   media:{label:'📦 สื่อการสอน'}
 };
 
@@ -990,8 +1053,8 @@ ltDraw();
 /* ============ tools overlay ============ */
 const tabs=$('#tabs');
 Object.entries(TOOLS).forEach(([k,v])=>{const b=document.createElement('button');b.className='tab';b.dataset.t=k;b.textContent=v.label;b.onclick=()=>openTool(k);tabs.appendChild(b)});
-function openTool(k){$('#ov').classList.add('show');$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$$('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));if(k==='tree')drawTree()}
-function closeTool(){$('#ov').classList.remove('show')}
+function openTool(k){$('#ov').classList.add('show');$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$$('.tool').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));if(k==='tree')drawTree();if(k==='lfa')laLoad()}
+function closeTool(){$('#ov').classList.remove('show');try{evCommit()}catch(e){}}
 $('#toolsBtn').onclick=()=>openTool(S[cur].tools[0]||'timer');
 $('#closeOv').onclick=closeTool;
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeTool()});
@@ -1017,7 +1080,8 @@ const TCOL=['#2f7d4f','#2f6fb3','#e07a2e','#7b4bb5','#c94f7c','#b8860b','#16838a
 const DEF=['Ocean Savers','Forest Guardians','Air Defenders','Recycle Rangers','Solar Squad','Wildlife Watch','Water Warriors','Earth Keepers','Green Giants','Eco Ninjas'];
 let teams=store.get('teams',null)||DEF.slice(0,6).map(n=>({n,s:0}));
 function sDraw(){$('#sN').value=teams.length;$('#teams').innerHTML=teams.map((t,i)=>`<div class="team" style="background:${TCOL[i]}"><input value="${t.n.replace(/"/g,'&quot;')}" data-i="${i}"><div class="s">${t.s}</div><button data-i="${i}" data-d="-1">−</button><button data-i="${i}" data-d="1">+</button></div>`).join('');
-  $$('#teams input').forEach(el=>el.oninput=()=>{teams[el.dataset.i].n=el.value;store.set('teams',teams)});
+  $$('#teams input').forEach(el=>el.oninput=()=>{teams[el.dataset.i].n=el.value;store.set('teams',teams);try{evTeamsDraw()}catch(e){}});
+  try{evTeamsDraw()}catch(e){}
   $$('#teams button').forEach(b=>b.onclick=()=>{const t=teams[b.dataset.i];t.s=Math.max(0,t.s+ +b.dataset.d);beep(+b.dataset.d>0?'pop':'no');store.set('teams',teams);sDraw()})}
 $('#sN').onchange=()=>{const n=Math.max(2,Math.min(10,+$('#sN').value||6));while(teams.length<n)teams.push({n:DEF[teams.length],s:0});teams.length=n;store.set('teams',teams);sDraw()};
 $('#sReset').onclick=()=>{teams.forEach(t=>t.s=0);store.set('teams',teams);sDraw()};
@@ -1184,19 +1248,21 @@ function lfRenderZones(){
   const iss=$('#cIss');iss.innerHTML=lfHits.size?[...lfHits].map(([n,m])=>`<div>📍 พิกัด ${CP_NO[n]} (${CPS[n]}): ${m.join(' · ')}</div>`).join(''):(lfZone===0?'<div>✅ ไม่พบจุดผิดในโครงสร้างหลัก (ครูตรวจความหมายประกอบ)</div>':'<div>ยังไม่ได้ตรวจ</div>');
 }
 function setZone(z,sound){
-  lfZone=z;const t=$('#turtle');t.classList.remove('drag','shake','bob');
+  lfZone=z;if(pending&&!pending.saved){pending.zone=z;pending.cps=[...new Set([...lfHits.keys(),...lfManual])].sort((a,b)=>a-b);evStatus()}const t=$('#turtle');t.classList.remove('drag','shake','bob');
   t.style.left=PZ_CTR[z]+'%';void t.offsetWidth;t.classList.add(z===0?'bob':'shake');
   const L=$('#lfLock');L.classList.remove('show');void L.offsetWidth;L.classList.add('show');
   L.innerHTML=`🔒 ล็อกระดับ: <span style="color:${['#1f8a3b','#a86c00','#d23a2a','#111'][z]};margin-left:.5cqw">${ZONES[z].ic} ${['SAFE','WARNING','CRITICAL','CRISIS'][z]}</span>`;
   lfRenderZones();
   if(sound){beep(z===0?'ok':z===1?'pop':'no');if(z===0)confetti()}
 }
-function lfCheck(){const h=analyze($('#cIn').value);if(!h){$('#cIn').focus();return}
-  lfHits=h;lfManual=new Set();setZone(zoneOf(new Set(h.keys())),true)}
-$('#cGo').onclick=lfCheck;
+function lfCheck(sample){const h=analyze($('#cIn').value);if(!h){$('#cIn').focus();return}
+  evCommit();lfHits=h;lfManual=new Set();const z=zoneOf(new Set(h.keys()));
+  pending=sample?null:{sentence:$('#cIn').value.trim().slice(0,400),auto_zone:z,ctype:ctypeOf($('#cIn').value),saved:false};
+  setZone(z,true);evStatus()}
+$('#cGo').onclick=()=>lfCheck();
 $('#cIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();lfCheck()}});
-$$('.lfex[data-ex]').forEach(b=>b.onclick=()=>{$('#cIn').value=b.dataset.ex;lfCheck()});
-$('#cClr').onclick=()=>{$('#cIn').value='';lfHits=new Map();lfManual=new Set();lfZone=-1;const t=$('#turtle');t.className='turtle bob';t.style.left=PZ_CTR[0]+'%';
+$$('.lfex[data-ex]').forEach(b=>b.onclick=()=>{$('#cIn').value=b.dataset.ex;lfCheck(true)});
+$('#cClr').onclick=()=>{evCommit();pending=null;evStatus();$('#cIn').value='';lfHits=new Map();lfManual=new Set();lfZone=-1;const t=$('#turtle');t.className='turtle bob';t.style.left=PZ_CTR[0]+'%';
   $('#lfLock').classList.remove('show');lfRenderZones()};
 (()=>{const tr=$('#track'),t=$('#turtle');let dragging=false;
   const pct=e=>{const r=tr.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))};
@@ -1239,6 +1305,109 @@ $('#trAdd').onclick=()=>{const x=$('#trTxt').value.trim();if(!x)return;notes.pus
 $('#trTxt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#trAdd').click()});
 let clrArm=false;$('#trClear').onclick=()=>{if(!clrArm){clrArm=true;$('#trClear').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{clrArm=false;$('#trClear').textContent='ล้างต้นไม้'},2500);return}
   notes=[];store.set('tree',notes);drawTree();clrArm=false;$('#trClear').textContent='ล้างต้นไม้'};
+
+/* --- Lifeline evidence + analytics --- */
+const SBX=(()=>{try{return window.supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q')}catch(e){return null}})();
+const LT='eh_lifeline_logs';
+let pending=null;
+const ZN=['SAFE','WARNING','CRITICAL','CRISIS'],ZC=['#2e9a52','#e0a400','#d8432f','#222'];
+const SKILL={1:'การผันกริยาให้สอดคล้องกับประธาน (s/es)',2:'การใช้ V.inf หลัง will / would',3:'การสะกดกริยาช่อง 2',4:'การไม่ใช้ will / would หลัง If',5:'การเลือก V1 / V2 / were ให้ตรงกับ Type',6:'การวาง would ในส่วนผลลัพธ์ (ไม่สลับที่)',7:'การใช้ comma ตามตำแหน่ง If',8:'ตรรกะเหตุ–ผลและโครงสร้างประโยค'};
+const CPL={1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7a',8:'7b'};
+function ctypeOf(t){t=t.toLowerCase();return /\b(would|wouldn't)\b|'d\b/.test(t)?2:/\b(will|won't)\b|'ll\b/.test(t)?1:0}
+function evTeamsDraw(){const sel=$('#evTeam');if(!sel)return;const cur=store.get('evTeam','');sel.innerHTML=teams.map(t=>`<option>${t.n.replace(/</g,'&lt;')}</option>`).join('')+'<option>ไม่ระบุทีม</option>';if([...sel.options].some(o=>o.value===cur))sel.value=cur}
+(function(){const r=$('#evRoom');for(let i=1;i<=12;i++)r.insertAdjacentHTML('beforeend',`<option>${i}</option>`);r.value=store.get('evRoom','1');evTeamsDraw();
+  r.onchange=()=>store.set('evRoom',r.value);$('#evTeam').onchange=()=>store.set('evTeam',$('#evTeam').value)})();
+function evStatus(){const b=$('#evSave'),st=$('#evSt');
+  if(!pending){b.classList.remove('pend');st.textContent='ตรวจแล้วระบบจะบันทึกให้เมื่อตรวจข้อถัดไป หรือกด 💾 (ปุ่มตัวอย่างไม่ถูกบันทึก)';return}
+  if(pending.saved){b.classList.remove('pend');st.textContent='✅ บันทึกแล้ว · '+ZN[pending.zone];return}
+  b.classList.add('pend');st.textContent='⏳ รอบันทึก: '+ZN[pending.zone??pending.auto_zone]+(pending.cps&&pending.cps.length?' · พิกัด '+pending.cps.map(c=>CPL[c]).join(', '):'')}
+function qGet(){return store.get('lfq',[])}function qSet(q){store.set('lfq',q)}
+async function evInsert(rows){if(!SBX)throw new Error('no db');const {error}=await SBX.from(LT).insert(rows);if(error)throw error}
+async function evFlush(){const q=qGet();if(!q.length)return;try{await evInsert(q);qSet([]);$('#evSt').textContent='✅ ส่งข้อมูลค้าง '+q.length+' รายการแล้ว'}catch(e){}}
+function evRow(){const n=+$('#evNo').value;return{room:$('#evRoom').value,team:$('#evTeam').value||'ไม่ระบุทีม',student_no:n>=1&&n<=60?n:null,sentence:pending.sentence,zone:pending.zone??pending.auto_zone,auto_zone:pending.auto_zone,cps:pending.cps||[],ctype:pending.ctype}}
+function evCommit(){if(!pending||pending.saved||!pending.sentence)return;const row=evRow();pending.saved=true;evStatus();
+  evInsert([row]).then(()=>{evFlush()},e=>{const q=qGet();q.push(row);qSet(q);$('#evSt').textContent='📴 ออฟไลน์: เก็บไว้ในเครื่อง '+q.length+' รายการ จะส่งเมื่อเชื่อมต่อได้'})}
+$('#evSave').onclick=()=>evCommit();
+$('#evSkip').onclick=()=>{pending=null;evStatus()};
+$('#evGo').onclick=()=>{evCommit();openTool('lfa')};
+addEventListener('pagehide',()=>{if(pending&&!pending.saved&&pending.sentence){const q=qGet();q.push(evRow());qSet(q);pending.saved=true}});
+setTimeout(evFlush,1500);evStatus();
+
+let laRows=[];
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+async function laLoad(){
+  $('#laMsg').textContent='กำลังโหลด…';
+  if(!SBX){$('#laMsg').textContent='เชื่อมต่อฐานข้อมูลไม่ได้ (เปิดผ่านลิงก์ GitHub เพื่อใช้งานเต็ม)';laRows=qGet().map(r=>({...r,created_at:new Date().toISOString()}));laFill();return}
+  const {data,error}=await SBX.from(LT).select('*').order('created_at',{ascending:true}).limit(10000);
+  if(error){$('#laMsg').textContent='โหลดไม่ได้: '+error.message;return}
+  laRows=data||[];$('#laMsg').textContent='ข้อมูลทั้งหมด '+laRows.length+' ครั้ง'+(qGet().length?' · ค้างในเครื่อง '+qGet().length:'');laFill();
+}
+function laFill(){
+  const keep=(id,vals,lab)=>{const el=$(id),cur=el.value;el.innerHTML=`<option value="">${lab}</option>`+vals.map(v=>`<option value="${v}">${id==='#laRoom'?'ม.4/'+v:v}</option>`).join('');if(vals.map(String).includes(cur))el.value=cur};
+  keep('#laRoom',[...new Set(laRows.map(r=>r.room))].sort((a,b)=>a-b),'ทุกห้อง');
+  const R1=laRows.filter(r=>!$('#laRoom').value||r.room===$('#laRoom').value);
+  keep('#laTeam',[...new Set(R1.map(r=>r.team))].sort(),'ทุกทีม');
+  const R2=R1.filter(r=>!$('#laTeam').value||r.team===$('#laTeam').value);
+  keep('#laNo',[...new Set(R2.map(r=>r.student_no).filter(Boolean))].sort((a,b)=>a-b),'ทุกคน');
+  laRender();
+}
+function laScope(){const r=$('#laRoom').value,t=$('#laTeam').value,n=$('#laNo').value,d=$('#laDate').value;
+  const now=Date.now(),day=new Date();day.setHours(0,0,0,0);
+  const R=laRows.filter(x=>(!r||x.room===r)&&(!t||x.team===t)&&(!n||String(x.student_no)===n)&&(d==='all'||(d==='today'?new Date(x.created_at)>=day:now-new Date(x.created_at)<7*864e5)));
+  const lab=(r?'ม.4/'+r:'ทุกห้อง')+(t?' · ทีม '+t:'')+(n?' · เลขที่ '+n:'');return{R,lab,unit:n?null:(t?'student':'team')}}
+function laRender(){
+  const {R,lab,unit}=laScope();const n=R.length,out=$('#laOut');
+  if(!n){out.innerHTML='<div class="la-box">ยังไม่มีข้อมูลในขอบเขตนี้ · ตรวจประโยคในหน้า 🐢 Eco-Crisis Lifeline แล้วเลือกห้อง/ทีม/เลขที่ ระบบจะบันทึกให้อัตโนมัติ</div>';return}
+  const zc=[0,0,0,0];R.forEach(r=>zc[r.zone]++);
+  const cpc={};for(let k=1;k<=8;k++)cpc[k]=0;R.forEach(r=>(r.cps||[]).forEach(c=>cpc[c]++));
+  const rate=k=>cpc[k]/n;const W={1:1,2:1,3:1,4:2,5:2,6:2,7:3,8:3};
+  const ranked=Object.keys(cpc).map(Number).sort((a,b)=>rate(b)*W[b]-rate(a)*W[a]);
+  const urgent=ranked.filter(k=>rate(k)>0&&((W[k]>=2&&rate(k)>=.15)||rate(k)>=.3)).slice(0,3);
+  const weak=ranked.filter(k=>!urgent.includes(k)&&rate(k)>=.08).slice(0,4);
+  const strong=[1,2,3,4,5,6,7].filter(k=>rate(k)<.05).sort((a,b)=>rate(a)-rate(b));
+  // progress per unit
+  const key=r=>unit==='student'?(r.student_no?'เลขที่ '+r.student_no:null):unit==='team'?r.room+'|'+r.team:'self';
+  const G={};R.forEach(r=>{const k=key(r);if(k==null)return;(G[k]=G[k]||[]).push(r)});
+  const groups=Object.entries(G).map(([k,a])=>{a.sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));const c={};a.forEach(r=>(r.cps||[]).forEach(p=>c[p]=(c[p]||0)+1));const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];
+    return{k,n:a.length,safe:a.filter(r=>r.zone===0).length,first:a[0].zone,last:a[a.length-1].zone,top:top?+top[0]:null,avg:a.reduce((s,r)=>s+r.zone,0)/a.length}});
+  const multi=groups.filter(g=>g.n>=2),improved=multi.filter(g=>g.last<g.first||(g.last===0&&g.first>0)).length,toSafe=multi.filter(g=>g.last===0).length;
+  const t1=R.filter(r=>r.ctype===1),t2=R.filter(r=>r.ctype===2);
+  const s1=pct(t1.filter(r=>r.zone===0).length,t1.length),s2=pct(t2.filter(r=>r.zone===0).length,t2.length);
+  const firstTry=R.filter(r=>r.auto_zone===0).length;
+  const zb=z=>`<span class="zb" style="background:${ZC[z]}">${ZN[z]}</span>`;
+  const sk=k=>`<b>พิกัด ${CPL[k]}</b> ${SKILL[k]}`;
+  const U=urgent.length?urgent.map(k=>`<li>${sk(k)} — พบ ${pct(cpc[k],n)}% (${cpc[k]} ครั้ง)<br><small>${{1:'ฝึกจับคู่ประธาน–กริยา (he/she/it + s, I/you/we/they ไม่เติม)',2:'ย้ำกฎ will/would + V1 ห้ามเติม s/ed/ing',3:'ทบทวนตารางกริยาช่อง 2 ที่พบบ่อย',4:'ย้ำกฎเหล็ก “Never use will/would after if” ด้วยการ์ด Grammar Detective',5:'แยกโลกจริง (V1+will) กับโลกฝัน (V2/were+would) ด้วย Real or Dream?',6:'ฝึกวางชิ้นส่วนบน Sentence Mat ให้ would อยู่ฝั่งผลลัพธ์',7:'ฝึกพลิกประโยค (Flip It!) If หน้า = ใส่ comma · If กลาง = ไม่ใส่',8:'ให้อธิบายเหตุ–ผลเป็นภาษาไทยก่อนเขียน'}[k]}</small></li>`).join(''):'<li>ไม่พบจุดวิกฤติที่ต้องแก้ไขเร่งด่วน 🎉</li>';
+  const S=[];if(pct(zc[0],n)>=60)S.push(`ประโยคอยู่ใน SAFE ZONE ${pct(zc[0],n)}% ของการตรวจทั้งหมด`);
+  strong.slice(0,4).forEach(k=>S.push(`${SKILL[k]} ทำได้ดี (ผิดเพียง ${pct(cpc[k],n)}%)`));
+  if(multi.length&&improved)S.push(`พัฒนาการดีขึ้นจากครั้งแรก ${improved}/${multi.length} ${unit==='student'?'คน':'ทีม'}${toSafe?` · เข้าถึง SAFE ในครั้งล่าสุด ${toSafe}`:''}`);
+  if(t1.length>=3&&t2.length>=3)S.push(s1>=s2?`ใช้ First Conditional ได้ดีกว่า (SAFE ${s1}% เทียบกับ ${s2}%)`:`ใช้ Second Conditional ได้ดี (SAFE ${s2}% เทียบกับ ${s1}%)`);
+  const Wk=weak.map(k=>`${sk(k)} — พบ ${pct(cpc[k],n)}%`);
+  if(t1.length>=3&&t2.length>=3&&Math.abs(s1-s2)>=15)Wk.push(`${s1<s2?'First':'Second'} Conditional ยังทำได้น้อยกว่า (SAFE ${Math.min(s1,s2)}%)`);
+  if(pct(zc[2]+zc[3],n)>=30)Wk.push(`ประโยคตกอยู่ใน CRITICAL/CRISIS รวม ${pct(zc[2]+zc[3],n)}%`);
+  const top3=ranked.filter(k=>cpc[k]>0).slice(0,2).map(k=>SKILL[k]);
+  const nar=`จากการบันทึกผลการตรวจประโยคด้วย Eco-Crisis Lifeline (${lab}) จำนวน ${n} ครั้ง พบว่าประโยคอยู่ในระดับ SAFE ร้อยละ ${pct(zc[0],n)} WARNING ร้อยละ ${pct(zc[1],n)} CRITICAL ร้อยละ ${pct(zc[2],n)} และ CRISIS ร้อยละ ${pct(zc[3],n)} ผ่านตั้งแต่ครั้งแรกร้อยละ ${pct(firstTry,n)}`+
+   (top3.length?` จุดที่พบข้อผิดพลาดมากที่สุดคือ ${top3.join(' และ ')}`:'')+
+   (urgent.length?` ซึ่งเป็นจุดที่ต้องแก้ไขเร่งด่วน`:'')+
+   (strong.length?` ส่วนจุดเด่นคือ ${SKILL[strong[0]]}`:'')+
+   (multi.length?` และเมื่อเทียบครั้งแรกกับครั้งล่าสุด มีพัฒนาการดีขึ้น ${improved} จาก ${multi.length} ${unit==='student'?'คน':'ทีม'}`:'')+'';
+  const bar=`<div class="zbar">${zc.map((c,z)=>c?`<i style="width:${c/n*100}%;background:${ZC[z]}">${pct(c,n)}%</i>`:'').join('')}</div><div class="zl2">${zc.map((c,z)=>`<span>${zb(z)} ${c} ครั้ง</span>`).join('')}</div>`;
+  const maxc=Math.max(1,...Object.values(cpc));
+  const cpRows=[1,2,3,4,5,6,7,8].map(k=>`<div class="cpr"><span class="nn" style="background:${ZC[CP_ZONE[k]]}">${CPL[k]}</span><span>${SKILL[k]}</span><span class="bb"><i style="width:${cpc[k]/maxc*100}%;background:${ZC[CP_ZONE[k]]}"></i></span><b style="font-family:Nunito">${pct(cpc[k],n)}%</b></div>`).join('');
+  const tbl=groups.length&&unit?`<div class="la-box"><h3>${unit==='student'?'รายบุคคล':'รายทีม'}</h3><div style="overflow-x:auto"><table class="la-t"><tr><th>${unit==='student'?'นักเรียน':'ห้อง · ทีม'}</th><th>ตรวจ</th><th>SAFE</th><th>ครั้งแรก → ล่าสุด</th><th>จุดผิดบ่อย</th></tr>${groups.sort((a,b)=>a.avg-b.avg).map(g=>`<tr><td>${unit==='team'?'ม.4/'+g.k.replace('|',' · '):g.k}</td><td>${g.n}</td><td>${pct(g.safe,g.n)}%</td><td>${zb(g.first)} → ${zb(g.last)} ${g.last<g.first?'📈':g.last>g.first?'📉':''}</td><td>${g.top?'พิกัด '+CPL[g.top]+' '+SKILL[g.top]:'–'}</td></tr>`).join('')}</table></div></div>`:'';
+  const log=R.slice(-40).reverse().map(r=>`<tr><td>${new Date(r.created_at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</td><td>ม.4/${r.room}</td><td>${r.team.replace(/</g,'&lt;')}</td><td>${r.student_no||'–'}</td><td>${r.sentence.replace(/</g,'&lt;')}</td><td>${zb(r.zone)}${r.auto_zone!=null&&r.auto_zone!==r.zone?' <small>(ครูปรับ)</small>':''}</td><td>${(r.cps||[]).map(c=>CPL[c]).join(', ')||'–'}</td></tr>`).join('');
+  out.innerHTML=`<div class="la-k"><div><b>${n}</b><span>ครั้งที่ตรวจ · ${lab}</span></div><div><b>${pct(zc[0],n)}%</b><span>SAFE ZONE</span></div><div><b>${pct(firstTry,n)}%</b><span>ผ่านตั้งแต่ครั้งแรก</span></div><div><b>${multi.length?improved+'/'+multi.length:'–'}</b><span>${unit==='student'?'นักเรียน':'ทีม'}ที่พัฒนาดีขึ้น</span></div></div>
+   <div class="la3"><div class="la-u"><h3>🚨 จุดที่ต้องแก้ไขเร่งด่วน</h3><ul>${U}</ul></div><div class="la-s"><h3>🌟 จุดเด่น</h3><ul>${(S.length?S:['ยังมีข้อมูลน้อย ตรวจเพิ่มเพื่อวิเคราะห์จุดเด่น']).map(x=>'<li>'+x+'</li>').join('')}</ul></div><div class="la-w"><h3>⚠️ จุดด้อย</h3><ul>${(Wk.length?Wk:['ไม่พบจุดด้อยที่ชัดเจน']).map(x=>'<li>'+x+'</li>').join('')}</ul></div></div>
+   <div class="la-box"><h3>สัดส่วนระดับวิกฤติ</h3>${bar}</div>
+   <div class="la-box"><h3>ความถี่ของจุดผิดตามพิกัดการตรวจ (ร้อยละของการตรวจ)</h3>${cpRows}</div>
+   ${tbl}
+   <div class="la-box"><h3>สรุปผลสำหรับรายงาน <button class="btn alt" id="laCopy" style="font-size:14px;padding:4px 10px;margin-left:6px">📋 คัดลอก</button></h3><div class="la-nar" id="laNar">${nar}</div></div>
+   <div class="la-box"><h3>บันทึกหลักฐานล่าสุด (40 รายการ)</h3><div style="overflow-x:auto"><table class="la-t"><tr><th>เวลา</th><th>ห้อง</th><th>ทีม</th><th>เลขที่</th><th>ประโยค</th><th>ระดับ</th><th>พิกัด</th></tr>${log}</table></div></div>`;
+  $('#laCopy').onclick=()=>{try{navigator.clipboard.writeText($('#laNar').textContent).then(()=>{$('#laCopy').textContent='✅ คัดลอกแล้ว'})}catch(e){}};
+}
+['#laRoom','#laTeam'].forEach(id=>$(id).onchange=laFill);$('#laNo').onchange=laRender;$('#laDate').onchange=laRender;$('#laLoad').onclick=laLoad;
+$('#laCsv').onclick=()=>{const {R}=laScope();const head=['เวลา','ห้อง','ทีม','เลขที่','ประโยค','ระดับ','ระดับอัตโนมัติ','พิกัด','Type'];
+  const lines=[head,...R.map(r=>[new Date(r.created_at).toLocaleString('th-TH'),'ม.4/'+r.room,r.team,r.student_no||'',r.sentence,ZN[r.zone],r.auto_zone==null?'':ZN[r.auto_zone],(r.cps||[]).map(c=>CPL[c]).join(' '),r.ctype||''])].map(a=>a.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  const txt='﻿'+lines.join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='lifeline-evidence.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}};
 
 /* --- Media --- */
 let mDone=store.get('media',{});
