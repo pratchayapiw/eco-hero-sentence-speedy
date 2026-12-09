@@ -596,7 +596,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
         <div class="la-f">
           <label>ห้อง <select id="laRoom"></select></label>
           <label>ทีม <select id="laTeam"></select></label>
-          <label>เลขที่ <select id="laNo"></select></label>
+          <label style="display:none">เลขที่ <select id="laNo"></select></label>
           <label>ช่วงเวลา <select id="laDate"><option value="all">ทั้งหมด</option><option value="today">วันนี้</option><option value="7">7 วันล่าสุด</option></select></label>
           <button class="btn alt" id="laLoad">↻ โหลดข้อมูล</button>
           <button class="btn alt" id="laCsv">⬇️ CSV</button>
@@ -1338,7 +1338,7 @@ function laFill(){
 function laScope(){const r=$('#laRoom').value,t=$('#laTeam').value,n=$('#laNo').value,d=$('#laDate').value;
   const now=Date.now(),day=new Date();day.setHours(0,0,0,0);
   const R=laRows.filter(x=>(!r||x.room===r)&&(!t||x.team===t)&&(!n||String(x.student_no)===n)&&(d==='all'||(d==='today'?new Date(x.created_at)>=day:now-new Date(x.created_at)<7*864e5)));
-  const lab=(r?'ม.4/'+r:'ทุกห้อง')+(t?' · ทีม '+t:'')+(n?' · เลขที่ '+n:'');return{R,lab,unit:n?null:(t?'student':'team')}}
+  const lab=(r?'ม.4/'+r:'ทุกห้อง')+(t?' · ทีม '+t:'')+(n?' · เลขที่ '+n:'');return{R,lab,unit:t?null:'team'}}
 function laRender(){
   const {R,lab,unit}=laScope();const n=R.length,out=$('#laOut');
   if(!n){out.innerHTML='<div class="la-box">ยังไม่มีข้อมูลในขอบเขตนี้ · ให้นักเรียนสแกน QR Lifeline เลือกทีม แล้วส่งประโยค ระบบจะบันทึกหลักฐานให้อัตโนมัติ</div>';return}
