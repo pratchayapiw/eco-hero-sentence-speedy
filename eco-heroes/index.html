@@ -356,7 +356,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 .pdim .gl{position:absolute;border-radius:1.6cqw;box-shadow:0 0 0 .45cqw #fff,0 0 2.4cqw 1cqw var(--g);animation:glw 1.6s ease-in-out infinite;transition:.45s}
 @keyframes glw{50%{box-shadow:0 0 0 .45cqw #fff,0 0 3.6cqw 1.8cqw var(--g)}}
 .pdim .hl{position:absolute;border-radius:1cqw;background:var(--g);mix-blend-mode:screen;opacity:.35;animation:halo 2s ease-in-out infinite}
-.ptrack{position:absolute;left:8.6%;width:85.6%;top:19.8%;height:8.4%;cursor:pointer;touch-action:none}
+.ptrack{position:absolute;z-index:30;left:8.6%;width:85.6%;top:19.8%;height:8.4%;cursor:pointer;touch-action:none}
 .ptrack .turtle{position:absolute;top:50%;left:9.5%;width:8.6cqw;height:auto;transform:translate(-50%,-47%);transition:left .7s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.45));z-index:3;cursor:grab}
 .ptrack .turtle.drag{transition:none;cursor:grabbing}
 .ptrack .turtle.bob{animation:pbob 2.4s ease-in-out infinite}
