@@ -880,6 +880,19 @@ select,input[type=text]{border:2px solid #DCEBD2;border-radius:var(--r-sm);font-
   .game > .trayside .trayhead{padding-top:6px;padding-bottom:6px}
   .game .board .prompt{font-size:min(1.8vw,4vh)}
 }
+
+/* ---------- 24. PC: one card size for tray + Mat, right side always fits ---------- */
+@media (min-width:1101px){
+  .game > .trayside .tray.easy{grid-template-rows:repeat(6,var(--ch,minmax(0,1fr)));align-content:start}
+  .game > .trayside .tray.easy .g3 > .card{margin-top:0!important;height:100%}
+  .game > .trayside .tray.easy{row-gap:8px}
+  .game > .trayside .tray.easy .g3 > .card{transform:translateY(5px)}
+  .game > .matcol .readback{padding:6px 12px;gap:10px}
+  .game > .matcol .readback .rb-text{font-size:min(1.3vw,2.8vh);line-height:1.2}
+  .game > .matcol .readback .rb-hint{font-size:12px}
+  .game > .matcol .readback .rb-ico{width:34px;height:34px;font-size:18px}
+  .game > .matcol{gap:8px}
+}
 </style>
 </head>
 <body>
@@ -1229,10 +1242,15 @@ function render(){
 }
 // PC: Mat slots take exactly the size of one card cell in the tray, so every card is the same size
 function syncCardSize(){
-  const g=document.querySelector('.game'), t=g&&g.querySelector('.tray.easy');
-  if(!g||!t||!matchMedia('(min-width:1101px)').matches){if(g){g.style.removeProperty('--cw');g.style.removeProperty('--ch')}return}
-  const cs=getComputedStyle(t), w=parseFloat(cs.gridTemplateColumns), h=parseFloat(cs.gridTemplateRows);
-  if(w>0&&h>0){g.style.setProperty('--cw',w+'px');g.style.setProperty('--ch',h+'px')}
+  const g=document.querySelector('.game'), t=g&&g.querySelector('.tray.easy'), m=g&&g.querySelector('.matcol');
+  if(!g||!t||!m||!matchMedia('(min-width:1101px)').matches){if(g){g.style.removeProperty('--cw');g.style.removeProperty('--ch')}return}
+  const cs=getComputedStyle(t), gx=parseFloat(cs.columnGap)||12, gy=parseFloat(cs.rowGap)||8;
+  const cw=(t.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)-3*gx)/4;
+  let ch=(t.clientHeight-5*gy-10)/6;
+  g.style.setProperty('--cw',cw+'px');g.style.setProperty('--ch',ch+'px');
+  // the right side (sentence, Mat, read-back, buttons) must fit too: shrink every card equally if not
+  const over=m.scrollHeight-m.clientHeight;
+  if(over>0){ch=Math.max(38,ch-over/2-2);g.style.setProperty('--ch',ch+'px')}
 }
 addEventListener('resize',()=>syncCardSize());
 function draw(root){
