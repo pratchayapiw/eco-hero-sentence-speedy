@@ -770,6 +770,26 @@ select,input[type=text]{border:2px solid #DCEBD2;border-radius:var(--r-sm);font-
   .tray.easy .tgroup span{display:none}
   .tray.easy .tgroup b{width:30px;height:30px;font-size:15px}
 }
+
+/* ---------- 17. Placed card fills its slot ---------- */
+.slot{position:relative}
+.slot.filled{padding:4px;gap:0}
+.slot.filled > .lbl,.slot.filled > .muted{display:none}
+.slot.filled .card,.matcol .slot.filled .card{flex:1 1 auto;width:100%;height:100%;min-height:100%;margin:0;align-content:center}
+.slot.filled::after{content:attr(data-no);position:absolute;left:-6px;top:-8px;width:22px;height:22px;border-radius:50%;background:#2B1A0E;color:#fff;font:700 12px/22px var(--display);text-align:center;box-shadow:0 0 0 2px rgba(255,255,255,.8);z-index:3;pointer-events:none}
+.card.longw{letter-spacing:-.01em}
+@media (max-width:700px){
+  .card.longw,.slot .card.longw,.matcol .slot .card.longw{font-size:14px}
+  .side-tag .tw{display:none}
+}
+
+.slot.filled .card.two,.matcol .slot.filled .card.two{padding-left:6px;padding-right:6px}
+.slot.filled .flip,.matcol .slot.filled .flip{top:4px;right:4px;bottom:auto;transform:none;width:24px;height:24px;font-size:13px}
+.slot.filled .card{padding-top:24px}
+
+.matcol .slot.filled .card{padding-top:6px}
+.matcol .slot.filled .card.two{padding-right:28px}
+.matcol .slot.filled .flip{top:50%;transform:translateY(-50%);right:4px}
 </style>
 </head>
 <body>
@@ -914,18 +934,19 @@ function face(pad,id){const c=CARD[id];return c.faces[(pad.sides[id]||0)%c.faces
 const KIND_LABEL={cond:'IF',act:'ACTION',env:'ENV',res:'RESULT'};
 function sideTag(c,back){ // short header that never gets cut: V.1 / V.2 · will / would
   if(c.kind==='act') return back?'V.2':'V.1';
-  if(c.kind==='res') return back?'T2 · would':'T1 · will';
+  if(c.kind==='res') return back?'T2<span class="tw"> · would</span>':'T1<span class="tw"> · will</span>';
   return KIND_LABEL[c.kind];
 }
 function cardHTML(pad,id,where){
   const c=CARD[id], f=face(pad,id), two=c.faces.length>1, sel=pad.sel===id, back=!!(pad.sides[id]||0);
   const role=where==='slot'?pad.slots.indexOf(id):-1, txt=role>=0?caseFor(f.t,role,pad.form):f.t;
-  return `<div class="card c-${f.col} ${two?'two':''} ${sel?'sel':''} ${pad.justFlipped===id?'flipin':''}" role="button" tabindex="0" data-card="${id}" data-where="${where}" aria-label="${esc(txt)}${two?' · แตะเพื่อพลิก':''}"><span class="side-tag">${sideTag(c,back)}</span>${two?`<span class="flip" aria-hidden="true">⟲</span>`:''}${esc(txt)}</div>`;
+  const longw=Math.max(...txt.split(' ').map(w=>w.length))>=7;
+  return `<div class="card c-${f.col} ${two?'two':''} ${longw?'longw':''} ${sel?'sel':''} ${pad.justFlipped===id?'flipin':''}" role="button" tabindex="0" data-card="${id}" data-where="${where}" aria-label="${esc(txt)}${two?' · แตะเพื่อพลิก':''}"><span class="side-tag">${sideTag(c,back)}</span>${two?`<span class="flip" aria-hidden="true">⟲</span>`:''}${esc(txt)}</div>`;
 }
 function slotNo(pad,role){return ORDER[pad.form==='main'?'main':'if'].indexOf(role)+1}
 function matHTML(pad){
   const slot=i=>{const s=SLOTS[i], id=pad.slots[i], m=pad.marks?(pad.marks[i]?'ok':'bad'):'', n=slotNo(pad,i);
-    return `<div class="slot ${pad.sel&&!id?'armed':''} ${m}" role="button" tabindex="0" data-slot="${i}" aria-label="ช่อง ${n} ${s.name}">
+    return `<div data-no="${n}" class="slot ${id?'filled':''} ${pad.sel&&!id?'armed':''} ${m}" role="button" tabindex="0" data-slot="${i}" aria-label="ช่อง ${n} ${s.name}">
       <div class="lbl"><span>${n} · ${s.name}</span><span class="dots">${s.dots.map(d=>`<b style="background:var(--${d})"></b>`).join('')}</span></div>
       ${id?cardHTML(pad,id,'slot'):`<span class="muted" style="font-size:12px;color:var(--mat-ink);opacity:.6">${esc(s.hint)}</span>`}
     </div>`};
