@@ -864,6 +864,22 @@ select,input[type=text]{border:2px solid #DCEBD2;border-radius:var(--r-sm);font-
 }
 
 @media (min-width:1101px){ .game > .matcol .slot.filled{border-width:0} }
+
+/* ---------- 23. PC: tag above the word (never overlaps), hints hidden in small slots ---------- */
+@media (min-width:1101px){
+  .game .card{flex-direction:column;justify-content:center;gap:2px;padding:5px 8px 6px!important;overflow:hidden}
+  .game .card.two{padding-right:34px!important}
+  .game .card .side-tag{position:static!important;display:block!important;align-self:center;max-width:100%;font-size:clamp(9px,.75vw,13px)!important;line-height:1.2;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.45);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+  .game .card .flip{top:50%!important;transform:translateY(-50%)!important;right:6px!important;width:clamp(22px,1.7vw,32px)!important;height:clamp(22px,1.7vw,32px)!important}
+  .game > .trayside .tray.easy .card,.game > .matcol .slot .card{font-size:min(1.35vw,2.7vh)!important;line-height:1.1}
+  .game > .matcol .slot .muted{display:none}
+  .game > .matcol .slot .lbl{font-size:min(1vw,2vh)}
+}
+@media (min-width:1101px) and (max-height:760px){
+  .game > .trayside .trayhead .howto{display:none}
+  .game > .trayside .trayhead{padding-top:6px;padding-bottom:6px}
+  .game .board .prompt{font-size:min(1.8vw,4vh)}
+}
 </style>
 </head>
 <body>
