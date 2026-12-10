@@ -802,6 +802,20 @@ select,input[type=text]{border:2px solid #DCEBD2;border-radius:var(--r-sm);font-
   .tray.easy .tgwrap{grid-template-rows:repeat(2,auto);align-content:start;align-self:flex-start}
   .tray.easy .tgwrap .card{min-height:52px}
 }
+
+/* ---------- 19. Tray grouped by colour, no labels ---------- */
+.tray.easy{row-gap:6px}
+.tray.easy .tgwrap{display:contents}
+.tray.easy .tgwrap > .card:first-child{grid-column:1}
+.tray.easy .tgwrap.clause2 > .card:first-child{margin-top:14px}
+.tray.easy .tgwrap.clause2 ~ .tgwrap > .card,.tray.easy .tgwrap.clause2 > .card{margin-top:0}
+.tray.easy .tgwrap.clause2 > .card{margin-top:14px}
+@media (max-width:700px){
+  .tray.easy .tgwrap,.tray.easy .tgwrap.clause2{display:grid;flex:none;grid-template-columns:repeat(2,132px);grid-template-rows:repeat(2,auto);gap:6px;align-content:start;align-self:flex-start;padding-right:10px;border-right:2px dashed rgba(0,0,0,.08)}
+  .tray.easy .tgwrap > .card,.tray.easy .tgwrap.clause2 > .card{grid-column:auto;margin-top:0}
+  .tray.easy .tgwrap.clause2{margin-left:10px}
+  .tray.easy .tgwrap:last-child{border-right:none}
+}
 </style>
 </head>
 <body>
@@ -939,7 +953,7 @@ function newPad(seedStr,opt){
     order=[];
     const own=pool(opt.mode).some(x=>x.id===opt.sid)?pool(opt.mode):(opt.sid.startsWith('e')?S_EASY:S);
     const other=own===S?S_EASY:S;
-    ORDER[form].forEach(role=>{
+    ORDER.if.forEach(role=>{
       const right=opt.sid+SUFFIX[role], seen=new Set([cardKey(right)]), pick=[];
       [...shuffle(own.filter(x=>x.id!==opt.sid),r),...shuffle(other,r)].forEach(x=>{
         const id=x.id+SUFFIX[role],k=cardKey(id);
@@ -980,16 +994,16 @@ function matHTML(pad){
 const FILTERS=[['all','ทั้งหมด'],['cond','🟡 Condition'],['act','🩷🟥 Action'],['env','🟢 Environment'],['res','🔵🟣 Result']];
 function trayHTML(pad){
   const used=new Set(pad.slots.filter(Boolean));
-  const ids=pad.order.filter(id=>!used.has(id)&&(pad.filter==='all'||CARD[id].kind===pad.filter));
-  return `<div class="trayhead"><h3>บัตรคำของกลุ่ม (${pad.order.length-used.size} ใบ)${pad.easy?' · ช่องละ 4 ใบ':''} <span class="howto">แตะ = ฟังเสียง + พลิก · ลากไปวางบน Mat · ลากกลับมาที่นี่เพื่อเอาออก</span></h3><div class="chips">${FILTERS.map(([k,l])=>`<button class="chip ${pad.filter===k?'on':''}" data-filter="${k}">${l}</button>`).join('')}${voiceChip()}</div></div>
+  const ids=pad.order.filter(id=>!used.has(id)&&(pad.easy||pad.filter==='all'||CARD[id].kind===pad.filter));
+  return `<div class="trayhead"><h3>บัตรคำของกลุ่ม (${pad.order.length-used.size} ใบ)${pad.easy?' · ช่องละ 4 ใบ':''} <span class="howto">แตะ = ฟังเสียง + พลิก · ลากไปวางบน Mat · ลากกลับมาที่นี่เพื่อเอาออก</span></h3><div class="chips">${pad.easy?'':FILTERS.map(([k,l])=>`<button class="chip ${pad.filter===k?'on':''}" data-filter="${k}">${l}</button>`).join('')}${voiceChip()}</div></div>
   <div class="tray ${pad.easy?'easy':''}">${pad.easy?easyTray(pad,ids):ids.map(id=>cardHTML(pad,id,'tray')).join('')}</div>`;
 }
-function easyTray(pad,ids){ // one labelled row per Mat slot
+function easyTray(pad,ids){ // groups by colour, always in sentence order: 🟡 💗/🔴 🟢 , 🔵/🟣 💗/🔴 🟢
   const show=new Set(ids);let out='';
-  ORDER[pad.form].forEach((role,k)=>{
+  [0,1,2,3,4,5].forEach(k=>{
     const g=pad.order.slice(k*4,k*4+4).filter(id=>show.has(id));
     if(!g.length) return;
-    out+=`<div class="tgwrap"><div class="tgroup"><b>${k+1}</b><span>${SLOTS[role].name}</span></div>${g.map(id=>cardHTML(pad,id,'tray')).join('')}</div>`;
+    out+=`<div class="tgwrap${k===3?' clause2':''}">${g.map(id=>cardHTML(pad,id,'tray')).join('')}</div>`;
   });
   return out;
 }
